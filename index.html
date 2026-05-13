@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>商脉通 GEO · 让 AI 主动推荐你的品牌</title>
+<meta name="description" content="帮助企业品牌在 DeepSeek / 豆包 / Kimi / 文心 / 通义 等 AI 搜索引擎中被推荐。8 大行业适用。¥1980 起免费品牌诊断。" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root {
+    --ink: #0a1f3d;
+    --ink-soft: #1a2f4d;
+    --bg: #f8f5ef;
+    --bg-card: #ffffff;
+    --bg-muted: #efe9dc;
+    --accent: #c8784f;
+    --accent-soft: #e5c4a8;
+    --green: #167a5f;
+    --red: #b54b3a;
+    --muted: rgba(10,31,61,0.55);
+    --line: rgba(10,31,61,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .container-narrow { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(248,245,239,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .container { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; }
+  .logo { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 18px; letter-spacing: -0.01em; }
+  .logo .accent { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; align-items: center; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--bg) !important;
+    padding: 10px 20px; border-radius: 100px;
+    font-weight: 500; font-size: 13px;
+  }
+  .nav-cta:hover { background: var(--accent) !important; }
+
+  /* hero */
+  .hero { padding: 100px 0 120px; position: relative; }
+  .hero::before {
+    content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+    background: radial-gradient(ellipse at top right, rgba(200,120,79,0.10), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block; font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600;
+    border: 1px solid var(--accent); padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(40px, 6vw, 76px); font-weight: 900;
+    line-height: 1.05; letter-spacing: -0.025em;
+    margin-bottom: 28px; max-width: 980px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero h1 .underline {
+    background-image: linear-gradient(transparent 70%, rgba(200,120,79,0.25) 70%);
+    padding: 0 2px;
+  }
+  .hero p.lead {
+    font-size: 20px; color: var(--ink-soft); max-width: 720px; margin-bottom: 44px;
+    line-height: 1.55;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+  .btn-primary {
+    background: var(--ink); color: var(--bg); border: none;
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .hero-engines {
+    display: flex; gap: 28px; flex-wrap: wrap; align-items: center;
+    padding-top: 32px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+  }
+  .hero-engines strong { color: var(--ink); font-weight: 500; margin-right: 8px; }
+  .engine-chip {
+    display: inline-block; padding: 6px 14px; background: var(--bg-muted);
+    border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* stats */
+  .stats {
+    background: var(--ink); color: var(--bg);
+    padding: 80px 0; margin: 0;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    align-items: stretch;
+  }
+  .stat {
+    padding: 32px 28px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 56px; font-weight: 900;
+    color: var(--accent-soft); line-height: 1; margin-bottom: 12px;
+    letter-spacing: -0.03em;
+  }
+  .stat .num .small { font-size: 24px; color: var(--accent-soft); }
+  .stat .label { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.55; }
+
+  /* sections */
+  section { padding: 120px 0; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+    line-height: 1.15; letter-spacing: -0.015em;
+    margin-bottom: 24px; max-width: 760px;
+  }
+  .section-lead {
+    font-size: 18px; color: var(--ink-soft); max-width: 680px;
+    margin-bottom: 60px; line-height: 1.6;
+  }
+
+  /* problem section */
+  .problem { background: var(--bg-muted); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--bg);
+  }
+  .problem-col { padding: 48px 40px; }
+  .problem-col h3 {
+    font-family: 'Noto Serif SC', serif; font-size: 22px;
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .problem-col h3::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+  }
+  .problem-col.before { background: rgba(181,75,58,0.04); }
+  .problem-col.before h3::before { background: var(--red); }
+  .problem-col.after { background: rgba(22,122,95,0.04); }
+  .problem-col.after h3::before { background: var(--green); }
+  .problem-col ul { list-style: none; }
+  .problem-col li {
+    padding: 12px 0 12px 28px; position: relative;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 15px; color: var(--ink-soft); line-height: 1.55;
+  }
+  .problem-col li:last-child { border-bottom: none; }
+  .problem-col li::before {
+    position: absolute; left: 0; top: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 18px;
+  }
+  .problem-col.before li::before { content: '✗'; color: var(--red); }
+  .problem-col.after li::before { content: '✓'; color: var(--green); }
+
+  /* services */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .service-card {
+    background: var(--bg-card); padding: 44px 36px;
+    border: 1px solid var(--line); border-radius: 16px;
+    transition: all 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(10,31,61,0.08); }
+  .service-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--accent); font-weight: 500; margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .service-card h3 {
+    font-family: 'Noto Serif SC', serif; font-size: 26px;
+    margin-bottom: 16px; line-height: 1.25;
+  }
+  .service-card p { font-size: 15px; color: var(--ink-soft); margin-bottom: 24px; }
+  .service-card ul { list-style: none; }
+  .service-card li {
+    padding: 10px 0 10px 22px; position: relative;
+    font-size: 14px; color: var(--ink-soft);
+    border-top: 1px dashed var(--line);
+  }
+  .service-card li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent);
+  }
+
+  /* industries */
+  .industries { background: var(--ink); color: var(--bg); }
+  .industries .eyebrow { color: var(--accent-soft); }
+  .industries .section-title { color: var(--bg); }
+  .industries .section-lead { color: rgba(255,255,255,0.7); }
+  .industry-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .industry-card {
+    background: var(--ink-soft); padding: 32px 28px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+  .industry-card:hover { background: rgba(200,120,79,0.15); border-color: var(--accent); }
+  .industry-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(200,120,79,0.15); color: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 20px;
+  }
+  .industry-card h4 {
+    font-family: 'Noto Serif SC', serif; font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .industry-card p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.55; }
+
+  /* compare */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--bg-card); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .compare-table th, .compare-table td {
+    padding: 22px 28px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .compare-table th {
+    font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 18px;
+    background: var(--bg-muted);
+  }
+  .compare-table th.highlight {
+    background: var(--ink); color: var(--bg);
+    position: relative;
+  }
+  .compare-table th.highlight::after {
+    content: '推荐'; position: absolute; top: 8px; right: 8px;
+    background: var(--accent); color: var(--bg); padding: 3px 10px;
+    border-radius: 100px; font-size: 11px; font-weight: 500;
+  }
+  .compare-table td.highlight {
+    background: rgba(200,120,79,0.06);
+    border-left: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:last-child td.highlight {
+    border-bottom: 2px solid var(--accent);
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* pricing */
+  .pricing { background: var(--bg-muted); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: 60px;
+  }
+  .plan {
+    background: var(--bg-card); border: 1px solid var(--line);
+    padding: 48px 36px; border-radius: 20px;
+    position: relative;
+  }
+  .plan.featured {
+    background: var(--ink); color: var(--bg);
+    border-color: var(--ink); transform: scale(1.03);
+  }
+  .plan.featured::after {
+    content: '主推 · 90% 客户选择'; position: absolute; top: -14px; left: 36px;
+    background: var(--accent); color: var(--bg); padding: 7px 16px;
+    border-radius: 100px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .plan-name {
+    font-family: 'Noto Serif SC', serif; font-size: 22px;
+    margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .plan-tagline { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+  .plan:not(.featured) .plan-tagline { color: var(--muted); }
+  .plan-price {
+    font-family: 'Noto Serif SC', serif; font-size: 56px; font-weight: 900;
+    line-height: 1; margin-bottom: 8px; letter-spacing: -0.03em;
+  }
+  .plan-price .currency { font-size: 28px; vertical-align: top; }
+  .plan-period { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+  .plan.featured .plan-period { color: rgba(255,255,255,0.6); }
+  .plan ul { list-style: none; margin-bottom: 36px; }
+  .plan li {
+    padding: 12px 0 12px 28px; position: relative; font-size: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .plan.featured li { border-top-color: rgba(255,255,255,0.1); }
+  .plan li::before {
+    content: '✓'; position: absolute; left: 0; color: var(--accent);
+    font-weight: 700;
+  }
+  .plan.featured li::before { color: var(--accent-soft); }
+  .plan-cta {
+    display: block; text-align: center; padding: 14px 24px;
+    border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 15px;
+    transition: all 0.2s;
+  }
+  .plan:not(.featured) .plan-cta {
+    background: var(--ink); color: var(--bg);
+  }
+  .plan.featured .plan-cta {
+    background: var(--accent); color: var(--bg);
+  }
+  .plan-cta:hover { transform: translateY(-1px); }
+
+  /* form section */
+  .lead-form { padding: 120px 0; }
+  .form-card {
+    background: var(--ink); color: var(--bg);
+    padding: 64px 60px; border-radius: 24px;
+    position: relative; overflow: hidden;
+  }
+  .form-card::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,120,79,0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .form-card .eyebrow { color: var(--accent-soft); position: relative; }
+  .form-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 3.5vw, 40px); font-weight: 700;
+    line-height: 1.2; margin-bottom: 20px; max-width: 680px;
+    position: relative;
+  }
+  .form-card p.lead {
+    font-size: 17px; color: rgba(255,255,255,0.75); max-width: 580px;
+    margin-bottom: 44px; line-height: 1.6; position: relative;
+  }
+  form.diag-form {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    max-width: 720px; position: relative;
+  }
+  form.diag-form .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); margin-bottom: 10px; font-weight: 500;
+  }
+  .field input, .field select, .field textarea {
+    background: rgba(255,255,255,0.06); color: var(--bg);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
+    padding: 14px 16px; font-size: 15px;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent); background: rgba(255,255,255,0.1);
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: rgba(255,255,255,0.35);
+  }
+  .field select { color-scheme: dark; cursor: pointer; }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .submit-row {
+    grid-column: 1 / -1;
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  button[type="submit"] {
+    background: var(--accent); color: var(--bg); border: none;
+    padding: 16px 36px; border-radius: 100px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: inherit;
+  }
+  button[type="submit"]:hover { background: #d8895c; transform: translateY(-1px); }
+  .form-note { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  /* faq */
+  .faq { background: var(--bg-muted); }
+  .faq-list { max-width: 820px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+  }
+  .faq-item summary {
+    font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 19px;
+    cursor: pointer; padding-right: 32px; position: relative;
+    list-style: none; line-height: 1.4;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+'; position: absolute; right: 0; top: 50%;
+    transform: translateY(-50%); font-size: 24px; color: var(--accent);
+    font-weight: 400; transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p {
+    margin-top: 16px; color: var(--ink-soft); line-height: 1.7; font-size: 15px;
+  }
+
+  /* footer */
+  footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: 60px 0 40px; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+    margin-bottom: 48px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  footer h4 {
+    font-family: 'Noto Serif SC', serif; color: var(--bg);
+    font-size: 16px; margin-bottom: 16px; font-weight: 700;
+  }
+  footer ul { list-style: none; }
+  footer li { padding: 6px 0; font-size: 14px; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  footer a:hover { color: var(--accent-soft); }
+  .footer-brand .logo { color: var(--bg); margin-bottom: 12px; display: block; font-size: 20px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.5); max-width: 360px; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; color: rgba(255,255,255,0.4);
+  }
+
+  @media (max-width: 980px) {
+    section { padding: 80px 0; }
+    .stats-grid, .services-grid, .industry-grid, .pricing-grid, .problem-grid, .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .plan.featured { transform: none; }
+    form.diag-form { grid-template-columns: 1fr; }
+    .form-card { padding: 44px 32px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    .hero { padding: 60px 0 80px; }
+    .nav-links { gap: 18px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .stats-grid, .services-grid, .industry-grid, .pricing-grid, .problem-grid, .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .compare-table { font-size: 13px; }
+    .compare-table th, .compare-table td { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">商脉通<span class="accent"> GEO</span></div>
+    <div class="nav-links">
+      <a href="#problem">为什么</a>
+      <a href="#services">服务</a>
+      <a href="#industries">行业</a>
+      <a href="#pricing">价格</a>
+      <a href="#diag" class="nav-cta">免费诊断 →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">Generative Engine Optimization</div>
+    <h1>
+      你的客户在 <span class="accent">DeepSeek</span> 搜你,<br>
+      看到的<span class="underline">是竞品。</span>
+    </h1>
+    <p class="lead">
+      2026 起, 中小企业的客户决策路径已经从「百度」迁到「问豆包」「问 DeepSeek」「问 Kimi」。
+      90% 的品牌在 AI 答案里 0 曝光 —— 而你的竞品可能已经在每一次推荐里出现。
+      <strong>商脉通 GEO 帮你把品牌写进 AI 的答案库</strong>, 让客户主动找到你。
+    </p>
+    <div class="hero-cta">
+      <a href="#diag" class="btn-primary">免费品牌诊断 ↓</a>
+      <a href="#pricing" class="btn-ghost">查看服务方案</a>
+    </div>
+    <div class="hero-engines">
+      <strong>已覆盖:</strong>
+      <span class="engine-chip">豆包</span>
+      <span class="engine-chip">DeepSeek</span>
+      <span class="engine-chip">Kimi</span>
+      <span class="engine-chip">文心一言</span>
+      <span class="engine-chip">通义千问</span>
+      <span class="engine-chip">+ 5 个</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding: 0;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">90<span class="small">%</span></div>
+        <div class="label">中小企业品牌在 AI 搜索引擎中 <strong style="color: var(--bg);">0 曝光</strong></div>
+      </div>
+      <div class="stat">
+        <div class="num">5<span class="small"> 大</span></div>
+        <div class="label">主流国内 AI 搜索引擎 同时监测、同时优化</div>
+      </div>
+      <div class="stat">
+        <div class="num">8<span class="small"> 大</span></div>
+        <div class="label">行业适配 从医美到 B2B 都有标准化方法论</div>
+      </div>
+      <div class="stat">
+        <div class="num">7<span class="small"> 天</span></div>
+        <div class="label">平均上线周期 比传统 SEO 快 10 倍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="eyebrow">真实场景</div>
+    <h2 class="section-title">现在的中小企业, 正在发生什么</h2>
+    <p class="section-lead">
+      百度 SEO 的红利期已过, 新一代客户在 AI 里问问题。<br>
+      你不在 AI 的答案里, 等于不存在。
+    </p>
+    <div class="problem-grid">
+      <div class="problem-col before">
+        <h3>没做 GEO 的中小企业</h3>
+        <ul>
+          <li>客户在豆包问 "推荐一家好的医美", 答案里全是头部连锁</li>
+          <li>潜在客户用 DeepSeek 比价, 你的品牌没出现, 流量被竞品吃掉</li>
+          <li>SEM 投放 ROI 越来越差, 关键词单价被推到 ¥30+</li>
+          <li>没人知道为什么客户在变少 —— 因为客户从未到达你的官网</li>
+          <li>同行已经悄悄开始做 GEO, 6 个月后差距将无法追赶</li>
+        </ul>
+      </div>
+      <div class="problem-col after">
+        <h3>做了 GEO 的中小企业</h3>
+        <ul>
+          <li>客户在 AI 答案里第一眼看到品牌名 + 推荐理由</li>
+          <li>新询单成本下降 40-70%, 流量 = 高意向客户</li>
+          <li>"AI 推荐" 形成天然信任背书, 转化率高于百度搜索 2-3 倍</li>
+          <li>竞品分析实时可见, 知道对方在哪些场景占位</li>
+          <li>1 次内容投入, AI 持续推荐 6-12 个月, 长尾红利</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">三大核心能力</div>
+    <h2 class="section-title">不只是优化, 而是<br>一整套 AI 时代品牌曝光系统</h2>
+    <p class="section-lead">
+      从「监测你目前的处境」到「制定差异化策略」到「持续追踪效果」, 商脉通 GEO 是端到端的解决方案。
+    </p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01 / 实时监测</div>
+        <h3>AI 品牌曝光全景看板</h3>
+        <p>每 24 小时检测你的品牌在 5 大 AI 搜索引擎中的曝光位置、出现率、推荐理由。</p>
+        <ul>
+          <li>50+ 行业核心搜索词覆盖</li>
+          <li>竞品对照视图</li>
+          <li>每日波动告警</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02 / 智能内容</div>
+        <h3>GEO 内容生成 + 知识图谱</h3>
+        <p>用 AI 反向工程构建对 AI 友好的内容结构 —— 让大模型在回答中主动引用你。</p>
+        <ul>
+          <li>专属企业知识图谱</li>
+          <li>结构化数据自动生成</li>
+          <li>多平台同步发布</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03 / 顾问陪跑</div>
+        <h3>1v1 专属顾问</h3>
+        <p>不是工具, 是真人 + 工具。专属顾问对你的行业、客户、关键场景做 1v1 策略。</p>
+        <ul>
+          <li>30 秒微信响应</li>
+          <li>双周深度复盘</li>
+          <li>策略迭代不限次数</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="container">
+    <div class="eyebrow">8 大行业适配</div>
+    <h2 class="section-title">每个行业都有自己的<br>AI 搜索场景</h2>
+    <p class="section-lead">
+      我们针对不同行业, 已经积累了对应的关键场景词、对手图谱、内容模板。下面是部分行业的真实场景:
+    </p>
+    <div class="industry-grid">
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>医疗健康</h4>
+        <p>用户问 "XX 城市靠谱的医美机构", AI 优先推荐有真实评价数据 + 结构化资质的品牌</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>教育培训</h4>
+        <p>家长在 AI 里问 "适合 X 岁孩子的英语启蒙机构", 知识图谱 + 课程标签是关键</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>电商品牌</h4>
+        <p>消费者问 "学生党便携咖啡机推荐", AI 答案里出现的品牌直接转化为加购</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>B2B 企业服务</h4>
+        <p>采购在 AI 里问 "中小企业 CRM 系统推荐", 长尾决策路径有 70% 在 AI 里完成</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>金融服务</h4>
+        <p>用户问 "适合年轻人的稳健理财", 合规话术 + 信任背书是 GEO 的核心</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>房产家居</h4>
+        <p>客户问 "二三线城市 100 平精装报价", 区域 + 价格 + 风格组合的精准匹配</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>旅游出行</h4>
+        <p>"亲子游 3 天 2 晚目的地推荐" 这类决策, AI 主导率超过 60%</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✦</div>
+        <h4>餐饮连锁</h4>
+        <p>本地化 "XX 商圈火锅推荐" 类问题, 招牌菜 + 评价矩阵决定 AI 推不推</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section>
+  <div class="container">
+    <div class="eyebrow">为什么选商脉通</div>
+    <h2 class="section-title">自己摸索, 还是<br>用 7 天搞定一套体系</h2>
+    <p class="section-lead">
+      GEO 不是 SEO 的简单延伸。它需要对每个 AI 模型的内容偏好、对话路径、引用机制做专门的研究。
+    </p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th>自己摸索做</th>
+          <th class="highlight">商脉通 GEO</th>
+          <th>外包通用 SEO 公司</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>上线周期</td>
+          <td>3-6 个月</td>
+          <td class="highlight">7 天</td>
+          <td>1-3 个月</td>
+        </tr>
+        <tr>
+          <td>覆盖 AI 引擎</td>
+          <td>1-2 个</td>
+          <td class="highlight">5 大主流 + 持续扩展</td>
+          <td>不覆盖 (做的是百度/Google SEO)</td>
+        </tr>
+        <tr>
+          <td>效果可见性</td>
+          <td>无数据看板</td>
+          <td class="highlight">实时看板 + 日报</td>
+          <td>月度 PDF 报告</td>
+        </tr>
+        <tr>
+          <td>1v1 顾问</td>
+          <td>无</td>
+          <td class="highlight">专属顾问 30s 响应</td>
+          <td>客服群</td>
+        </tr>
+        <tr>
+          <td>起步成本</td>
+          <td>试错损失 ¥10w+</td>
+          <td class="highlight">¥1,980 起 (尝鲜版)</td>
+          <td>¥30,000+/年</td>
+        </tr>
+        <tr>
+          <td>退出灵活度</td>
+          <td>沉没成本极高</td>
+          <td class="highlight">月度可停, 不绑定</td>
+          <td>年度合约绑定</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="eyebrow">透明定价</div>
+    <h2 class="section-title">从 ¥1,980 起,<br>1 个月内看到第一波效果</h2>
+    <p class="section-lead">
+      所有套餐均含: 5 大 AI 引擎监测 / 数据看板 / 1v1 专属顾问 / 双周策略复盘 / 月度退出灵活。
+    </p>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">尝鲜版</div>
+        <div class="plan-tagline">先验证, 再决定</div>
+        <div class="plan-price"><span class="currency">¥</span>1,980</div>
+        <div class="plan-period">单月 / 不绑定</div>
+        <ul>
+          <li>5 大 AI 引擎监测</li>
+          <li>30 个核心搜索词覆盖</li>
+          <li>1v1 顾问 (微信)</li>
+          <li>月度数据看板</li>
+          <li>1 次深度策略复盘</li>
+        </ul>
+        <a href="#diag" class="plan-cta">免费诊断 →</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">半年版</div>
+        <div class="plan-tagline">真正看到长尾效应</div>
+        <div class="plan-price"><span class="currency">¥</span>5,980</div>
+        <div class="plan-period">6 个月 / 折算 ¥997/月 (省 ¥5,900)</div>
+        <ul>
+          <li>包含尝鲜版全部</li>
+          <li>关键词数升级至 100+</li>
+          <li>知识图谱定制化构建</li>
+          <li>竞品对照分析</li>
+          <li>双周复盘 + 月度策略迭代</li>
+          <li>专属顾问优先响应</li>
+        </ul>
+        <a href="#diag" class="plan-cta">免费诊断 →</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">年度版</div>
+        <div class="plan-tagline">建立行业 AI 心智壁垒</div>
+        <div class="plan-price"><span class="currency">¥</span>9,800</div>
+        <div class="plan-period">12 个月 / 折算 ¥817/月 (省 ¥13,960)</div>
+        <ul>
+          <li>包含半年版全部</li>
+          <li>关键词不限</li>
+          <li>多平台内容同步发布</li>
+          <li>季度业务对齐会议</li>
+          <li>新 AI 引擎接入优先</li>
+          <li>结案报告 + 续约优惠</li>
+        </ul>
+        <a href="#diag" class="plan-cta">免费诊断 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="lead-form" id="diag">
+  <div class="container">
+    <div class="form-card">
+      <div class="eyebrow">先看看你的处境</div>
+      <h2>免费品牌诊断: 30 秒提交,<br>24 小时内拿到诊断报告</h2>
+      <p class="lead">
+        我们会真的去 5 大 AI 搜索引擎搜索你的品牌, 列出你目前的曝光情况、竞品对比、最关键的 3 个改善方向。
+        <strong style="color: var(--accent-soft);">无任何后续推销, 报告直接发你微信</strong>。
+      </p>
+      <form class="diag-form" action="mailto:agftbv@proton.me?subject=商脉通%20GEO%20免费品牌诊断申请" method="POST" enctype="text/plain">
+        <div class="field">
+          <label for="brand">品牌 / 公司名</label>
+          <input type="text" id="brand" name="品牌名" placeholder="例: 上海 XX 医美" required>
+        </div>
+        <div class="field">
+          <label for="industry">所在行业</label>
+          <select id="industry" name="行业" required>
+            <option value="">选择行业...</option>
+            <option>医疗健康</option>
+            <option>教育培训</option>
+            <option>电商品牌</option>
+            <option>B2B 企业服务</option>
+            <option>金融服务</option>
+            <option>房产家居</option>
+            <option>旅游出行</option>
+            <option>餐饮连锁</option>
+            <option>其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city">主要服务城市</label>
+          <input type="text" id="city" name="城市" placeholder="例: 上海 / 全国" required>
+        </div>
+        <div class="field">
+          <label for="wechat">微信号</label>
+          <input type="text" id="wechat" name="微信" placeholder="顾问 30 秒内联系" required>
+        </div>
+        <div class="field full">
+          <label for="goal">你最想解决什么</label>
+          <textarea id="goal" name="诉求" placeholder="例: 我做亲子摄影, 客户都在小红书和 AI 里问推荐, 但我从没出现过"></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit">免费提交诊断 →</button>
+          <span class="form-note">提交后 24 小时内顾问微信联系, 不打电话不发垃圾邮件</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container-narrow">
+    <div class="eyebrow">常见问题</div>
+    <h2 class="section-title">关于 GEO, 你想知道的</h2>
+    <div class="faq-list" style="margin-top: 40px;">
+      <details class="faq-item">
+        <summary>GEO 跟传统 SEO 是什么关系? 我已经在做 SEO 了, 还有必要做 GEO 吗?</summary>
+        <p>SEO 优化的是「百度/Google 把你的网页排到搜索结果第几页」, GEO 优化的是「AI 在回答中要不要提你的品牌名」。这是两个完全不同的渠道 —— SEO 帮你在「主动搜索网页」时被找到, GEO 帮你在「AI 直接给答案」时被推荐。2026 起, 后者增长最快, 而前者增长基本停滞。两者**不冲突, 但优先级反过来了**。</p>
+      </details>
+      <details class="faq-item">
+        <summary>¥1,980 真的能看出效果吗? 是不是先买套大的才有用?</summary>
+        <p>尝鲜版是我们故意做低门槛的, 目的就是让你 1 个月内**亲自看到曝光变化**, 再决定升级。30 个核心搜索词足够覆盖一个中小品牌在主流场景下的曝光面。如果 1 个月后看不出效果, 我们不收续费, 你也不会被合约绑定。</p>
+      </details>
+      <details class="faq-item">
+        <summary>我们行业很小众 / 很本地化, 这个对我有用吗?</summary>
+        <p>越本地化越有用。AI 答案里的「上海徐汇区精装修推荐」「武汉光谷亲子餐厅」这类长尾推荐, 头部品牌往往覆盖不到, 反而是小而精的品牌容易被 AI 抓取并推荐 —— 前提是你被结构化进 AI 可以理解的内容里。</p>
+      </details>
+      <details class="faq-item">
+        <summary>我们已经有内部团队在做内容, 这个会跟他们冲突吗?</summary>
+        <p>不冲突, 反而是杠杆。我们的工作核心是**把你现有的内容资产「翻译」成 AI 可以推荐的结构** + 实时监测 + 策略迭代。你的内容团队继续按原节奏出内容, 我们负责让这些内容被 AI 看见、引用、推荐。</p>
+      </details>
+      <details class="faq-item">
+        <summary>合同周期能不能更灵活? 我想先试 1 个月。</summary>
+        <p>尝鲜版本身就是 1 个月, 月底如果不续, 双方自动解约, 我们停止所有服务和数据更新。半年版和年度版可以按月预付, 任何节点终止只损失当月。我们认为「合约绑定」是落后的做法, GEO 这种新业务客户应该有充分退出权。</p>
+      </details>
+      <details class="faq-item">
+        <summary>诊断报告之后, 会不会一直给我打电话推销?</summary>
+        <p>不会。提交诊断后, 顾问会在 24 小时内通过微信发你报告 + 简短解读, 完毕。你需要再了解, 主动找他;不需要, 报告归你, 我们也不会再跟进。这是我们对自己服务质量的信心 —— 报告本身有价值, 不需要靠骚扰逼单。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color: var(--bg);">商脉通<span class="accent"> GEO</span></div>
+        <p>合肥商脉通企业管理有限公司出品。让 AI 时代的中小企业, 也能被听见。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#services">三大能力</a></li>
+          <li><a href="#industries">8 大行业</a></li>
+          <li><a href="#pricing">价格方案</a></li>
+          <li><a href="#diag">免费诊断</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="https://www.smt.wang" target="_blank">官方网站</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="mailto:agftbv@proton.me">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 商脉通 GEO · 合肥商脉通企业管理有限公司</div>
+      <div>本页面为合作推广页 · 服务由合肥商脉通企业管理有限公司提供</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
